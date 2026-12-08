@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>គ្រប់គ្រងបុគ្គលិក</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f2744;--blue:#1a56db;--blue-lt:#e8f0fe;
+  --green:#0d7a4a;--green-lt:#e6f7f0;
+  --amber:#b45309;--amber-lt:#fef3c7;
+  --red:#b91c1c;--red-lt:#fee2e2;
+  --pink-lt:#fce7f3;--pink:#9d174d;
+  --purple:#6d28d9;--purple-lt:#ede9fe;
+  --bg:#f0f2f5;--surface:#fff;--border:#dde1e8;
+  --text:#111827;--muted:#6b7280;
+  --radius:10px;--shadow:0 1px 4px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans Khmer',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
+.topbar{background:var(--navy);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.topbar-brand span{font-size:16px;font-weight:600;color:#fff}
+.topbar-brand sub{font-size:11px;color:#90a4c8;font-weight:300;margin-left:4px}
+.topbar-actions{display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;border:none;cursor:pointer;font-family:inherit;font-size:13px;font-weight:500;transition:all .15s;white-space:nowrap}
+.btn-white{background:#fff;color:var(--navy);border:1px solid var(--border)}.btn-white:hover{background:#f5f7ff}
+.btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:#1446b8}
+.btn-tg{background:#229ed9;color:#fff}.btn-tg:hover{background:#1a88c0}
+.btn-green{background:var(--green);color:#fff}.btn-green:hover{background:#0a6340}
+.btn-sm{padding:5px 10px;font-size:12px;border-radius:6px}
+.btn-icon{padding:5px 8px;border-radius:6px;background:transparent;border:1px solid transparent;cursor:pointer;font-size:15px;transition:background .12s}.btn-icon:hover{background:#f0f2f5}
+.page{max-width:1200px;margin:0 auto;padding:20px 16px}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px;margin-bottom:20px}
+.stat-card{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);padding:14px 16px;box-shadow:var(--shadow)}
+.stat-card .lbl{font-size:11px;color:var(--muted);margin-bottom:6px;font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+.stat-card .val{font-size:28px;font-weight:700;line-height:1}
+.stat-card .sub{font-size:11px;color:var(--muted);margin-top:4px}
+.c-navy{color:var(--navy)}.c-blue{color:var(--blue)}.c-green{color:var(--green)}
+.c-amber{color:var(--amber)}.c-red{color:var(--red)}.c-pink{color:var(--pink)}
+.main-card{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden}
+.card-header{padding:14px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card-header-left{display:flex;gap:8px;flex:1;flex-wrap:wrap}
+.search-box{position:relative;flex:1;min-width:180px}
+.search-box input{width:100%;padding:8px 12px 8px 36px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:13px;outline:none;background:#f9fafb}
+.search-box input:focus{border-color:var(--blue);background:#fff}
+.search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px;pointer-events:none}
+select.filter{padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:13px;background:#f9fafb;outline:none;color:var(--text);cursor:pointer}
+select.filter:focus{border-color:var(--blue)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{padding:10px 14px;text-align:left;font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--border);background:#f9fafb;white-space:nowrap}
+tbody td{padding:10px 14px;border-bottom:1px solid #f0f2f5;vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#f7f9ff}
+.name-cell{font-weight:500}
+.dept-cell,.date-cell{color:var(--muted);font-size:12px}
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:600;white-space:nowrap}
+.badge-m{background:var(--blue-lt);color:var(--blue)}
+.badge-f{background:var(--pink-lt);color:var(--pink)}
+.badge-active{background:var(--green-lt);color:var(--green)}
+.badge-resigned{background:var(--amber-lt);color:var(--amber)}
+.badge-terminated{background:var(--red-lt);color:var(--red)}
+.action-pills{display:flex;gap:4px;flex-wrap:wrap}
+.pill{padding:4px 10px;border-radius:99px;font-size:11px;font-weight:500;cursor:pointer;border:1px solid transparent;transition:all .12s;font-family:inherit}
+.pill-resigned{background:var(--amber-lt);color:var(--amber);border-color:#fcd34d}.pill-resigned:hover{background:#fde68a}
+.pill-terminated{background:var(--red-lt);color:var(--red);border-color:#fca5a5}.pill-terminated:hover{background:#fecaca}
+.pill-active{background:var(--green-lt);color:var(--green);border-color:#6ee7b7}.pill-active:hover{background:#a7f3d0}
+.pill-att{background:var(--purple-lt);color:var(--purple);border-color:#c4b5fd;font-size:10px;padding:3px 8px}.pill-att:hover{background:#ddd6fe}
+.table-wrap{overflow-x:auto}
+.empty{text-align:center;padding:48px 20px;color:var(--muted)}
+.card-footer{padding:12px 20px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted)}
+.pg-btns{display:flex;gap:4px}
+.pg-btn{padding:4px 9px;border-radius:6px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:12px;font-family:inherit}
+.pg-btn:hover{background:#f0f2f5}.pg-btn.active{background:var(--blue);color:#fff;border-color:var(--blue)}.pg-btn:disabled{opacity:.4;cursor:default}
+.modal-mask{position:fixed;inset:0;background:rgba(10,20,40,.45);display:flex;align-items:center;justify-content:center;z-index:200;padding:16px}
+.modal-box{background:#fff;border-radius:14px;width:100%;max-width:480px;max-height:92vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal-box-lg{max-width:680px}
+.modal-head{padding:18px 20px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:10}
+.modal-head h3{font-size:16px;font-weight:600}
+.modal-body{padding:20px}
+.modal-foot{padding:14px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px;position:sticky;bottom:0;background:#fff}
+.form-row{margin-bottom:14px}
+.form-row label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px}
+.form-row input,.form-row select,.form-row textarea{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:13px;outline:none;color:var(--text);background:#f9fafb}
+.form-row input:focus,.form-row select:focus,.form-row textarea:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(26,86,219,.1)}
+.form-row textarea{resize:vertical;min-height:60px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-full{grid-column:1/-1}
+.opt-tag{font-size:10px;color:#9ca3af;font-weight:400;text-transform:none;margin-left:4px}
+.status-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.status-opt{padding:10px 6px;border-radius:8px;border:2px solid var(--border);cursor:pointer;text-align:center;font-size:12px;font-weight:600;transition:all .12s;background:#f9fafb;line-height:1.6}
+.status-opt:hover{border-color:#93c5fd}
+.sel-active{border-color:var(--green)!important;background:var(--green-lt)!important;color:var(--green)!important}
+.sel-resigned{border-color:var(--amber)!important;background:var(--amber-lt)!important;color:var(--amber)!important}
+.sel-terminated{border-color:var(--red)!important;background:var(--red-lt)!important;color:var(--red)!important}
+.tg-bar{background:linear-gradient(135deg,#1a3a6e,#0f2744);border-radius:var(--radius);padding:12px 18px;margin-bottom:20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tg-bar-text{flex:1;min-width:160px}
+.tg-bar-text strong{font-size:13px;color:#fff;display:block}
+.tg-bar-text span{font-size:11px;color:#90a4c8}
+.tg-dot{width:8px;height:8px;border-radius:50%;background:#10b981;flex-shrink:0;box-shadow:0 0 6px #10b981;animation:pulse 2s infinite}
+.tg-dot.off{background:#ef4444;box-shadow:0 0 6px #ef4444;animation:none}
+@keyframes pulse{0%,100%{box-shadow:0 0 6px #10b981}50%{box-shadow:0 0 14px #10b981}}
+.toast{position:fixed;bottom:24px;right:24px;background:#111;color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;z-index:999;opacity:0;transform:translateY(8px);transition:all .25s;pointer-events:none;max-width:320px}
+.toast.show{opacity:1;transform:translateY(0)}
+#cv{position:absolute;left:-9999px;top:-9999px}
+
+/* ── Attendance styles ── */
+.att-month-nav{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.att-month-nav select{flex:1;padding:7px 10px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:13px;background:#f9fafb;outline:none}
+.att-month-nav select:focus{border-color:var(--blue)}
+.att-sum-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.att-sum-card{background:#f9fafb;border:1px solid var(--border);border-radius:8px;padding:8px 10px;text-align:center}
+.att-sum-card .asl{font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;margin-bottom:3px}
+.att-sum-card .asv{font-size:20px;font-weight:700}
+/* shift toggle */
+.shift-tabs{display:flex;gap:6px;margin-bottom:12px}
+.shift-tab{padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:#f9fafb;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:all .12s}
+.shift-tab.s1.on{background:#dbeafe;color:#1d4ed8;border-color:#93c5fd}
+.shift-tab.s2.on{background:#ede9fe;color:var(--purple);border-color:#c4b5fd}
+.shift-tab.both.on{background:var(--green-lt);color:var(--green);border-color:#6ee7b7}
+/* log table */
+.att-tbl{width:100%;border-collapse:collapse;font-size:12px;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.att-tbl th{background:var(--navy);color:#fff;padding:7px 10px;text-align:center;font-size:11px;font-weight:600;white-space:nowrap}
+.att-tbl th:first-child{text-align:left}
+.att-tbl td{padding:7px 10px;border-bottom:1px solid #f0f2f5;text-align:center;vertical-align:middle}
+.att-tbl td:first-child{text-align:left;font-weight:600;color:var(--navy)}
+.att-tbl tr:last-child td{border-bottom:none}
+.att-tbl tr:nth-child(even) td{background:#f9fafb}
+.late-chip{display:inline-block;padding:2px 8px;border-radius:99px;font-size:10px;font-weight:700}
+.lc-red{background:var(--red-lt);color:var(--red)}
+.lc-amber{background:var(--amber-lt);color:var(--amber)}
+.lc-blue{background:#dbeafe;color:#1d4ed8}
+.lc-green{background:var(--green-lt);color:var(--green)}
+/* entry form */
+.att-form-box{background:#f9fafb;border:1px solid var(--border);border-radius:8px;padding:12px;margin-top:12px}
+.att-form-box .afl{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;margin-bottom:8px}
+.att-form-row{display:grid;grid-template-columns:100px 1fr 1fr 1fr auto;gap:8px;align-items:end}
+.att-form-row label{font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;display:block;margin-bottom:3px}
+.att-form-row input{width:100%;padding:7px 9px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:12px;background:#fff;outline:none}
+.att-form-row input:focus{border-color:var(--blue)}
+.hours-bar{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#e8f0fe,#dbeafe);border:1px solid #93c5fd;border-radius:8px;padding:10px 14px;margin-top:10px}
+.hours-bar span{font-size:12px;color:#1d4ed8;font-weight:500}
+.hours-bar strong{font-size:20px;font-weight:700;color:var(--navy)}
+@media(max-width:640px){
+  .form-grid{grid-template-columns:1fr}
+  .topbar{padding:0 12px}.page{padding:14px 10px}
+  .status-picker{grid-template-columns:1fr}
+  .topbar-actions{gap:4px}.btn{padding:7px 10px;font-size:12px}
+  .att-sum-row{grid-template-columns:1fr 1fr}
+  .att-form-row{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-brand">
+    <span>👥 គ្រប់គ្រងបុគ្គលិក<sub>Staff Management</sub></span>
+  </div>
+  <div class="topbar-actions">
+    <button class="btn btn-tg" onclick="openTgModal()">✈ Telegram</button>
+    <button class="btn btn-white" onclick="sendReport()">📊 ផ្ញើរបាយការណ៍</button>
+    <button class="btn btn-blue" onclick="openForm()">＋ បន្ថែម</button>
+  </div>
+</div>
+
+<div class="page">
+  <div class="tg-bar" id="tgBar">
+    <div class="tg-dot" id="tgDot"></div>
+    <div class="tg-bar-text">
+      <strong>Telegram ភ្ជាប់ហើយ ✓</strong>
+      <span id="tgBarSub">Auto-notification បើក</span>
+    </div>
+    <button class="btn btn-sm" id="tgToggleBtn" onclick="toggleTg()" style="background:#fff3;color:#fff;border:1px solid #ffffff55">បិទ</button>
+    <button class="btn btn-sm" onclick="openTgModal()" style="background:#fff3;color:#fff;border:1px solid #ffffff55">⚙ កំណត់</button>
+  </div>
+
+  <div class="stat-grid" id="stats"></div>
+
+  <div class="main-card">
+    <div class="card-header">
+      <div class="card-header-left">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search by Name or Role..." oninput="applyFilter()">
+        </div>
+        <select class="filter" id="fSex" onchange="applyFilter()">
+          <option value="">All Sex</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+        </select>
+        <select class="filter" id="fStatus" onchange="applyFilter()">
+          <option value="">All Status</option>
+          <option value="Working">Working</option>
+          <option value="Resigned">Resigned</option>
+          <option value="Terminated">Terminated</option>
+        </select>
+        <select class="filter" id="fDept" onchange="applyFilter()">
+          <option value="">All Role</option>
+        </select>
+      </div>
+      <button class="btn btn-sm btn-green" onclick="exportCSV()">⬇ CSV</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:36px">#</th>
+            <th>Name</th>
+            <th>Sex</th>
+            <th>Role</th>
+            <th>Start Date</th>
+            <th>Status</th>
+            <th>Resignation Date</th>
+            <th style="width:110px;text-align:center">វត្តមាន</th>
+            <th style="width:180px">Change Status</th>
+            <th style="width:80px">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div id="emptyState" class="empty" style="display:none">
+        <div style="font-size:40px;margin-bottom:10px">📋</div>
+        <div>No staff members in the list</div>
+      </div>
+    </div>
+    <div class="card-footer">
+      <span id="pageInfo"></span>
+      <div class="pg-btns" id="pgBtns"></div>
+    </div>
+  </div>
+</div>
+
+<canvas id="cv"></canvas>
+
+<div class="modal-mask" id="modal" style="display:none" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box" id="modalBox">
+    <div class="modal-head">
+      <h3 id="modalTitle"></h3>
+      <button class="btn-icon" onclick="closeModal()" style="font-size:18px">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ════════════════════════════════
+   CONFIG
+════════════════════════════════ */
+let tgCfg = {
+  token:   '8253508040:AAHqbIxWCBTHGHv-9oLRQXAT2hqWJE6U3wY',
+  chatId:  '-1003938048448',
+  enabled: true
+};
+
+/* Work shifts */
+const SHIFT1 = { label:'វេន ១', start:'07:00', end:'11:00', startMins:7*60, endMins:11*60 };
+const SHIFT2 = { label:'វេន ២', start:'13:00', end:'17:00', startMins:13*60, endMins:17*60 };
+
+/* ════════════════════════════════
+   ATTENDANCE DATA
+   attendance[staffId][YYYY-MM] = [
+     { date:'YYYY-MM-DD', type:'shift1'|'shift2'|'both'|'absent',
+       s1In, s1Late, s2In, s2Late }
+   ]
+   type='absent' → counts as 2 sessions (absent all day)
+════════════════════════════════ */
+let attendance = {};
+
+/* ════════════════════════════════
+   STAFF DATA
+════════════════════════════════ */
+let staff = [
+  {id:1,  name:'Desha Bushell',        sex:'Female', dept:'English Teacher',    joinDate:'2026-03-23', leaveDate:'', status:'Working', note:''},
+  {id:2,  name:'Hong Sreyleap',              sex:'Female', dept:'English Teacher',    joinDate:'2026-03-12', leaveDate:'', status:'Working', note:''},
+  {id:3,  name:'Kosal Seakmeng',       sex:'Female', dept:'Khmer Teacher', joinDate:'2026-02-05', leaveDate:'', status:'Working', note:''},
+  {id:4,  name:'Prom Chakriya', sex:'Female', dept:'Teacher Assistant',                 joinDate:'2026-01-19', leaveDate:'', status:'Working', note:''},
+  {id:5,  name:'Vin Serypheap',        sex:'Female', dept:'Khmer Teacher', joinDate:'', leaveDate:'', status:'Working', note:''},
+  {id:6,  name:'Ashley Villela',       sex:'Female', dept:'English Teacher',    joinDate:'', leaveDate:'', status:'Working', note:''},
+  {id:7,  name:'Chamnan Veasna',       sex:'Male',   dept:'English Teacher',    joinDate:'', leaveDate:'', status:'Working', note:''},
+  {id:8,  name:'Chot Horn',            sex:'Female', dept:'Khmer Teacher',      joinDate:'', leaveDate:'', status:'Working', note:''},
+  {id:9,  name:'Sok Sreypich',         sex:'Female', dept:'English Teacher',    joinDate:'', leaveDate:'', status:'Working', note:''},
+  {id:10, name:'Dorn Sreyneth',        sex:'Female', dept:'English Teacher',    joinDate:'', leaveDate:'', status:'Working', note:''},
+  {id:11, name:'Leang Sopheavy',       sex:'Female', dept:'IT',                 joinDate:'', leaveDate:'', status:'Working', note:''},
+  {id:12, name:'Vat Mouysaing',        sex:'Female', dept:'Chinese Teacher',    joinDate:'', leaveDate:'', status:'Working', note:''},
+  {id:13, name:'Mon Sothanith',         sex:'Male', dept:'English Teacher',      joinDate:'', leaveDate:'', status:'Working', note:''},
+  {id:14, name:'Oeun Sreynin',      sex:'Female', dept:'Receptionist',      joinDate:'', leaveDate:'', status:'Working', note:''},
+  {id:15, name:'Eng Sreynin',          sex:'Female', dept:'Receptionist',       joinDate:'', leaveDate:'', status:'Working', note:''},
+  {id:16, name:'Song Sophana',           sex:'Male',   dept:'Khmer Teacher',      joinDate:'', leaveDate:'', status:'Working', note:''},
+  {id:17, name:'Ry Eusnan',      sex:'Female', dept:'Khmer Teacher',      joinDate:'', leaveDate:'', status:'Working', note:''},
+  {id:18, name:'Mom Sophal',           sex:'Female', dept:'Cleaner',            joinDate:'', leaveDate:'', status:'Working', note:''},
+  {id:19, name:'Samouy Vandeourn',             sex:'Female', dept:'Khmer Teacher',joinDate:'', leaveDate:'', status:'Working', note:''},
+  {id:20, name:'Hun Hon',             sex:'Male', dept:'Security Guard',joinDate:'', leaveDate:'', status:'Working', note:''},   
+
+];
+let nextId=20, filtered=[], page=1, editId=null, selStatus='Working';
+const PER=20;
+
+/* ════════════════════════════════
+   HELPERS
+════════════════════════════════ */
+function toMins(t){ if(!t) return null; const[h,m]=t.split(':').map(Number); return h*60+m; }
+function fmtMins(m){ return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'); }
+function lateMins1(inTime){ const v=toMins(inTime); return v==null?0:Math.max(0,v-SHIFT1.startMins); }
+function lateMins2(inTime){ const v=toMins(inTime); return v==null?0:Math.max(0,v-SHIFT2.startMins); }
+function lateChip(mins){
+  if(mins<=0) return '<span class="late-chip lc-green">ទាន់</span>';
+  if(mins>=30) return `<span class="late-chip lc-red">🔴 ${mins}ន</span>`;
+  if(mins>=15) return `<span class="late-chip lc-amber">🟡 ${mins}ន</span>`;
+  return `<span class="late-chip lc-blue">🔵 ${mins}ន</span>`;
+}
+function shiftHours(type){
+  /* hours worked based on shift type — absent = 0 work hours but 2 sessions */
+  if(type==='both') return 8;
+  if(type==='shift1'||type==='shift2') return 4;
+  return 0;
+}
+function sessionCount(rec){
+  /* absent full day = 2, otherwise count shifts */
+  if(rec.type==='absent') return 2;
+  if(rec.type==='both') return 2;
+  return 1;
+}
+function currentYM(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); }
+function ymLabel(ym){
+  const[y,m]=ym.split('-');
+  const mn=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
+  return mn[parseInt(m)-1]+' '+y;
+}
+function getRecs(sid,ym){ const k=sid+'_'+ym; if(!attendance[k]) attendance[k]=[]; return attendance[k]; }
+
+function attSummary(sid,ym){
+  const recs=getRecs(sid,ym);
+  let absentDays=0, lateTimes=0, totalLateMins=0, totalHours=0, sessions=0;
+  recs.forEach(r=>{
+    sessions+=sessionCount(r);
+    if(r.type==='absent'){ absentDays++; return; }
+    const lm1=r.type==='shift1'||r.type==='both'?lateMins1(r.s1In):0;
+    const lm2=r.type==='shift2'||r.type==='both'?lateMins2(r.s2In):0;
+    if(lm1>0){lateTimes++;totalLateMins+=lm1;}
+    if(lm2>0){lateTimes++;totalLateMins+=lm2;}
+    totalHours+=shiftHours(r.type);
+  });
+  return {days:recs.length, sessions, absentDays, lateTimes, totalLateMins, totalHours};
+}
+
+/* ════════════════════════════════
+   TOAST
+════════════════════════════════ */
+let toastTimer;
+function showToast(msg,type='info'){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.style.background=type==='ok'?'#065f46':type==='err'?'#7f1d1d':type==='warn'?'#78350f':'#1e3a5f';
+  t.classList.add('show'); clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),3200);
+}
+
+/* ════════════════════════════════
+   STATS
+════════════════════════════════ */
+function pct(n,t){return t?Math.round(n/t*100):0;}
+function renderStats(){
+  const t=staff.length,m=staff.filter(s=>s.sex==='Male').length,
+        f=staff.filter(s=>s.sex==='Female').length,
+        a=staff.filter(s=>s.status==='Working').length,
+        r=staff.filter(s=>s.status==='Resigned').length,
+        d=staff.filter(s=>s.status==='Terminated').length;
+  document.getElementById('stats').innerHTML=`
+    <div class="stat-card"><div class="lbl">👥 Total</div><div class="val c-navy">${t}</div><div class="sub">Employees</div></div>
+    <div class="stat-card"><div class="lbl">👨 Male</div><div class="val c-blue">${m}</div><div class="sub">${pct(m,t)}%</div></div>
+    <div class="stat-card"><div class="lbl">👩 Female</div><div class="val c-pink">${f}</div><div class="sub">${pct(f,t)}%</div></div>
+    <div class="stat-card"><div class="lbl">🟢 Working</div><div class="val c-green">${a}</div><div class="sub">${pct(a,t)}%</div></div>
+    <div class="stat-card"><div class="lbl">🟡 Resigned</div><div class="val c-amber">${r}</div><div class="sub">${pct(r,t)}%</div></div>
+    <div class="stat-card"><div class="lbl">🔴 Terminated</div><div class="val c-red">${d}</div><div class="sub">${pct(d,t)}%</div></div>`;
+}
+
+function refreshDepts(){
+  const depts=[...new Set(staff.map(s=>s.dept).filter(Boolean))].sort();
+  const sel=document.getElementById('fDept'),cur=sel.value;
+  sel.innerHTML='<option value="">All Role</option>'+depts.map(d=>`<option value="${d}" ${d===cur?'selected':''}>${d}</option>`).join('');
+}
+
+/* ════════════════════════════════
+   TABLE
+════════════════════════════════ */
+function applyFilter(){
+  const q=document.getElementById('searchInput').value.toLowerCase();
+  const sx=document.getElementById('fSex').value;
+  const st=document.getElementById('fStatus').value;
+  const dp=document.getElementById('fDept').value;
+  filtered=staff.filter(s=>
+    (!q||s.name.toLowerCase().includes(q)||(s.dept||'').toLowerCase().includes(q))&&
+    (!sx||s.sex===sx)&&(!st||s.status===st)&&(!dp||s.dept===dp));
+  page=1; renderTable();
+}
+
+function renderTable(){
+  const total=filtered.length,pages=Math.max(1,Math.ceil(total/PER));
+  if(page>pages) page=pages;
+  const start=(page-1)*PER,rows=filtered.slice(start,start+PER);
+  const tbody=document.getElementById('tbody'),empty=document.getElementById('emptyState');
+  if(!rows.length){tbody.innerHTML='';empty.style.display='block';}
+  else{
+    empty.style.display='none';
+    const ym=currentYM();
+    tbody.innerHTML=rows.map((s,i)=>{
+      const sb=s.status==='Working'?'badge-active':s.status==='Resigned'?'badge-resigned':'badge-terminated';
+      const sum=attSummary(s.id,ym);
+      const attCell=sum.days>0
+        ?`<div style="font-size:11px;line-height:1.7;text-align:center">
+            <span style="color:var(--navy);font-weight:700">${sum.sessions}</span><span style="color:var(--muted)"> វេន</span>
+            ${sum.absentDays>0?`<br><span style="color:var(--red);font-size:10px">អវត្ត ${sum.absentDays}ថ្ងៃ</span>`:''}
+            ${sum.lateTimes>0?`<br><span style="color:${sum.lateTimes>=5?'#b91c1c':'#b45309'};font-size:10px">យឺត ${sum.lateTimes}ដង</span>`:''}
+          </div>`
+        :'<span style="color:#9ca3af;font-size:11px">—</span>';
+      return `<tr>
+        <td style="color:#9ca3af;font-size:12px">${start+i+1}</td>
+        <td><div class="name-cell">${s.name}</div></td>
+        <td><span class="badge ${s.sex==='Male'?'badge-m':'badge-f'}">${s.sex}</span></td>
+        <td class="dept-cell">${s.dept||'—'}</td>
+        <td class="date-cell">${s.joinDate||'—'}</td>
+        <td><span class="badge ${sb}">${s.status}</span></td>
+        <td class="date-cell">${s.leaveDate||'—'}</td>
+        <td style="text-align:center">${attCell}<button class="pill pill-att" style="margin-top:4px" onclick="openAttModal(${s.id})">📋 វត្តមាន</button></td>
+        <td><div class="action-pills">
+          ${s.status!=='Resigned'?`<button class="pill pill-resigned" onclick="setStatus(${s.id},'Resigned')">Resigned</button>`:''}
+          ${s.status!=='Terminated'?`<button class="pill pill-terminated" onclick="setStatus(${s.id},'Terminated')">Terminate</button>`:''}
+          ${s.status!=='Working'?`<button class="pill pill-active" onclick="setStatus(${s.id},'Working')">Working</button>`:''}
+        </div></td>
+        <td><div style="display:flex;gap:2px">
+          <button class="btn-icon" onclick="openForm(${s.id})">✏️</button>
+          <button class="btn-icon" onclick="deleteStaff(${s.id})">🗑️</button>
+        </div></td>
+      </tr>`;
+    }).join('');
+  }
+  document.getElementById('pageInfo').textContent=
+    total===0?'មិនមានទិន្នន័យ':`បង្ហាញ ${start+1}–${Math.min(start+PER,total)} នៃ ${total} នាក់`;
+  let btns=`<button class="pg-btn" onclick="goPage(${page-1})" ${page===1?'disabled':''}>‹</button>`;
+  for(let p=1;p<=pages;p++){
+    if(pages<=7||p===1||p===pages||Math.abs(p-page)<=1)
+      btns+=`<button class="pg-btn ${p===page?'active':''}" onclick="goPage(${p})">${p}</button>`;
+    else if(Math.abs(p-page)===2) btns+=`<span style="padding:4px;color:#9ca3af">…</span>`;
+  }
+  btns+=`<button class="pg-btn" onclick="goPage(${page+1})" ${page===pages?'disabled':''}>›</button>`;
+  document.getElementById('pgBtns').innerHTML=btns;
+}
+function goPage(p){const pages=Math.ceil(filtered.length/PER);if(p<1||p>pages)return;page=p;renderTable();}
+
+/* ════════════════════════════════
+   SET STATUS
+════════════════════════════════ */
+function setStatus(id,status){
+  const s=staff.find(x=>x.id===id);
+  s.status=status;
+  if(status!=='Working'&&!s.leaveDate) s.leaveDate=new Date().toISOString().slice(0,10);
+  if(status==='Working') s.leaveDate='';
+  renderStats(); applyFilter();
+  showToast(`${s.name} → ${status}`,'ok');
+  sendAutoAlert('EDIT',s);
+}
+
+/* ════════════════════════════════
+   ATTENDANCE MODAL
+════════════════════════════════ */
+let attSid=null, attYM='';
+
+function openAttModal(sid){
+  attSid=sid; attYM=currentYM();
+  document.getElementById('modalBox').classList.add('modal-box-lg');
+  const s=staff.find(x=>x.id===sid);
+  document.getElementById('modalTitle').textContent='📋 វត្តមាន — '+s.name;
+  renderAttBody();
+  document.getElementById('modal').style.display='flex';
+}
+
+function buildMonthOpts(){
+  const now=new Date(), opts=[];
+  for(let i=0;i<12;i++){
+    const d=new Date(now.getFullYear(),now.getMonth()-i,1);
+    const ym=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+    opts.push(`<option value="${ym}" ${ym===attYM?'selected':''}>${ymLabel(ym)}</option>`);
+  }
+  return opts.join('');
+}
+
+function renderAttBody(){
+  const s=staff.find(x=>x.id===attSid);
+  const recs=getRecs(attSid,attYM);
+  const sum=attSummary(attSid,attYM);
+  const sorted=[...recs].sort((a,b)=>a.date.localeCompare(b.date));
+
+  /* log rows */
+  let logRows='';
+  if(!sorted.length){
+    logRows=`<tr><td colspan="7" style="text-align:center;padding:20px;color:var(--muted)">មិនទាន់មានទិន្នន័យ</td></tr>`;
+  } else {
+    sorted.forEach((r,idx)=>{
+      const isAbsent=r.type==='absent';
+      const hasS1=r.type==='shift1'||r.type==='both';
+      const hasS2=r.type==='shift2'||r.type==='both';
+      const lm1=hasS1?lateMins1(r.s1In):null;
+      const lm2=hasS2?lateMins2(r.s2In):null;
+      const typeLabel=isAbsent
+        ?'<span class="late-chip lc-red">🚫 អវត្តមាន (×2)</span>'
+        :r.type==='both'?'<span style="font-size:11px;color:var(--green);font-weight:600">វេន ១+២</span>'
+        :r.type==='shift1'?'<span style="font-size:11px;color:#1d4ed8;font-weight:600">វេន ១</span>'
+        :'<span style="font-size:11px;color:var(--purple);font-weight:600">វេន ២</span>';
+      logRows+=`<tr>
+        <td>${r.date.slice(8)} <span style="font-size:10px;color:var(--muted)">${r.date.slice(5,7)}/${r.date.slice(0,4)}</span></td>
+        <td>${typeLabel}</td>
+        <td>${hasS1?r.s1In||'—':'—'}</td>
+        <td>${hasS1&&lm1!=null?lateChip(lm1):'—'}</td>
+        <td>${hasS2?r.s2In||'—':'—'}</td>
+        <td>${hasS2&&lm2!=null?lateChip(lm2):'—'}</td>
+        <td><button onclick="delRec(${idx})" style="background:none;border:none;cursor:pointer;color:#9ca3af;font-size:13px" title="លុប">✕</button></td>
+      </tr>`;
+    });
+  }
+
+  document.getElementById('modalBody').innerHTML=`
+    <div class="att-month-nav">
+      <strong style="font-size:13px;white-space:nowrap">${s.name}</strong>
+      <select onchange="attYM=this.value;renderAttBody()">${buildMonthOpts()}</select>
+    </div>
+
+    <div class="att-sum-row">
+      <div class="att-sum-card">
+        <div class="asl">🗓 វេនចូល</div>
+        <div class="asv" style="color:var(--navy)">${sum.sessions - sum.absentDays*2}</div>
+      </div>
+      <div class="att-sum-card">
+        <div class="asl">🚫 ឈប់ (×2)</div>
+        <div class="asv" style="color:var(--red)">${sum.absentDays} ថ្ងៃ</div>
+      </div>
+      <div class="att-sum-card">
+        <div class="asl">⏰ យឺតម៉ោង</div>
+        <div class="asv" style="color:var(--amber)">${sum.lateTimes} ដង</div>
+      </div>
+      <div class="att-sum-card">
+        <div class="asl">⏱ ម៉ោងធ្វើ</div>
+        <div class="asv" style="color:var(--green)">${sum.totalHours}h</div>
+      </div>
+    </div>
+
+    <div style="overflow-x:auto;margin-bottom:10px">
+      <table class="att-tbl">
+        <thead>
+          <tr>
+            <th style="text-align:left">ថ្ងៃ</th>
+            <th>ប្រភេទ</th>
+            <th>វេន១ ចូល<br><span style="font-weight:400;font-size:10px">(7:00)</span></th>
+            <th>យឺត</th>
+            <th>វេន២ ចូល<br><span style="font-weight:400;font-size:10px">(13:00)</span></th>
+            <th>យឺត</th>
+            <th style="width:30px"></th>
+          </tr>
+        </thead>
+        <tbody>${logRows}</tbody>
+      </table>
+    </div>
+
+    <div class="hours-bar">
+      <span>⏱ សរុបម៉ោងធ្វើការ — ${ymLabel(attYM)}</span>
+      <strong>${sum.totalHours} ម៉ោង</strong>
+    </div>
+
+    <!-- Entry Form -->
+    <div class="att-form-box">
+      <div class="afl">➕ បន្ថែមទិន្នន័យ</div>
+
+      <!-- Shift type picker -->
+      <div class="shift-tabs" id="shiftTabs">
+        <button class="shift-tab s1 on" onclick="pickShift('shift1')">វេន ១ (7–11)</button>
+        <button class="shift-tab s2" onclick="pickShift('shift2')">វេន ២ (13–17)</button>
+        <button class="shift-tab both" onclick="pickShift('both')">ទាំង ២ វេន</button>
+        <button class="shift-tab" id="absentTab" onclick="pickShift('absent')" style="background:#fee2e2;color:#b91c1c;border-color:#fca5a5">🚫 អវត្តមាន (×2)</button>
+      </div>
+
+      <div id="shiftFields"><!-- dynamic --></div>
+
+      <div style="display:flex;gap:8px;margin-top:10px;align-items:flex-end">
+        <div style="flex:0 0 140px">
+          <label style="font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;display:block;margin-bottom:3px">ថ្ងៃខែ</label>
+          <input type="date" id="attDate" value="${new Date().toISOString().slice(0,10)}" style="width:100%;padding:7px 9px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:12px">
+        </div>
+        <button class="btn btn-blue btn-sm" onclick="addRec()" style="height:34px">+ បន្ថែម</button>
+      </div>
+    </div>`;
+
+  document.getElementById('modalFoot').innerHTML=`
+    <button class="btn btn-white" onclick="closeModal()">បិទ</button>
+    <button class="btn btn-tg btn-sm" onclick="sendAttTg()">✈ ផ្ញើ Telegram</button>`;
+
+  pickShift('shift1'); /* default */
+}
+
+/* active shift type for entry */
+let curShift='shift1';
+function pickShift(type){
+  curShift=type;
+  document.querySelectorAll('.shift-tab').forEach(b=>b.classList.remove('on'));
+  const tabMap={'shift1':0,'shift2':1,'both':2};
+  const tabs=document.querySelectorAll('.shift-tab');
+  if(type==='absent') document.getElementById('absentTab').classList.add('on');
+  else tabs[tabMap[type]].classList.add('on');
+
+  const box=document.getElementById('shiftFields');
+  if(type==='absent'){
+    box.innerHTML=`<div style="background:var(--red-lt);border-radius:6px;padding:8px 12px;font-size:12px;color:var(--red);margin-top:6px">
+      ⚠️ ឈប់ ១ ថ្ងៃ = <strong>2 វេន</strong> (គណនាជា ២ session)
+    </div>`;
+    return;
+  }
+  let html='<div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap">';
+  if(type==='shift1'||type==='both'){
+    html+=`<div style="flex:1;min-width:140px">
+      <label style="font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;display:block;margin-bottom:3px">វេន ១ — ម៉ោងចូល</label>
+      <input type="time" id="s1In" value="07:00" style="width:100%;padding:7px 9px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:12px">
+    </div>`;
+  }
+  if(type==='shift2'||type==='both'){
+    html+=`<div style="flex:1;min-width:140px">
+      <label style="font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;display:block;margin-bottom:3px">វេន ២ — ម៉ោងចូល</label>
+      <input type="time" id="s2In" value="13:00" style="width:100%;padding:7px 9px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:12px">
+    </div>`;
+  }
+  html+='</div>';
+  box.innerHTML=html;
+}
+
+function addRec(){
+  const date=document.getElementById('attDate').value;
+  if(!date){showToast('សូមជ្រើសថ្ងៃ!','err');return;}
+  const ym=date.slice(0,7);
+  const recs=getRecs(attSid,ym);
+  if(recs.find(r=>r.date===date)){showToast('ថ្ងៃ '+date+' មានហើយ!','warn');return;}
+  const rec={date,type:curShift,s1In:'',s2In:''};
+  if(curShift==='shift1'||curShift==='both'){
+    const v=document.getElementById('s1In');
+    rec.s1In=v?v.value:'07:00';
+  }
+  if(curShift==='shift2'||curShift==='both'){
+    const v=document.getElementById('s2In');
+    rec.s2In=v?v.value:'13:00';
+  }
+  recs.push(rec);
+  attYM=ym;
+  renderAttBody(); renderTable();
+  showToast('បន្ថែមរួចរាល់ ✓','ok');
+}
+
+function delRec(visIdx){
+  if(!confirm('លុបទិន្នន័យនេះ?')) return;
+  const recs=getRecs(attSid,attYM);
+  const sorted=[...recs].sort((a,b)=>a.date.localeCompare(b.date));
+  const target=sorted[visIdx];
+  const ri=recs.findIndex(r=>r.date===target.date);
+  if(ri>-1) recs.splice(ri,1);
+  renderAttBody(); renderTable();
+  showToast('លុបរួចរាល់','warn');
+}
+
+async function sendAttTg(){
+  const s=staff.find(x=>x.id===attSid);
+  const sum=attSummary(attSid,attYM);
+  const recs=getRecs(attSid,attYM);
+  const sorted=[...recs].sort((a,b)=>a.date.localeCompare(b.date));
+  let msg=`📋 <b>របាយការណ៍វត្តមាន</b>\n👤 ${s.name} | ${s.dept||''}\n📅 ${ymLabel(attYM)}\n\n`;
+  msg+=`📌 វេនចូល: <b>${sum.sessions-sum.absentDays*2}</b> វេន\n`;
+  msg+=`🚫 អវត្តមាន: <b>${sum.absentDays}</b> ថ្ងៃ (=${sum.absentDays*2} វេន)\n`;
+  msg+=`⏰ យឺតម៉ោង: <b>${sum.lateTimes}</b> ដង\n`;
+  msg+=`⏱ ម៉ោងធ្វើការ: <b>${sum.totalHours}</b> ម៉ោង\n\n`;
+  msg+=`<pre>`;
+  sorted.forEach(r=>{
+    const label=r.type==='absent'?'អវត្ត×2':r.type==='both'?'វ១+វ២':r.type==='shift1'?'វេន១':'វេន២';
+    const lm1=r.type==='shift1'||r.type==='both'?lateMins1(r.s1In):0;
+    const lm2=r.type==='shift2'||r.type==='both'?lateMins2(r.s2In):0;
+    const lt=r.type==='absent'?'':[(lm1>0?`ស1:${lm1}ន`:'')(lm2>0?` ស2:${lm2}ន`:'')].join('').trim();
+    msg+=`${r.date.slice(5)} ${label.padEnd(6)} ${r.s1In||'—  '} ${r.s2In||'—  '} ${lt||'ទាន់'}\n`;
+  });
+  msg+='</pre>';
+  if(!tgCfg.token||!tgCfg.chatId){showToast('សូមកំណត់ Telegram!','err');return;}
+  try{
+    showToast('កំពុងផ្ញើ...','info');
+    const fd=new FormData();
+    fd.append('chat_id',tgCfg.chatId);fd.append('text',msg);fd.append('parse_mode','HTML');
+    const r=await fetch(`https://api.telegram.org/bot${tgCfg.token}/sendMessage`,{method:'POST',body:fd});
+    const d=await r.json();
+    d.ok?showToast('ផ្ញើ Telegram ✓','ok'):showToast('Error: '+d.description,'err');
+  }catch(e){showToast('Error: '+e.message,'err');}
+}
+
+/* ════════════════════════════════
+   STAFF FORM
+════════════════════════════════ */
+function openForm(id){
+  editId=id||null;
+  const s=id?staff.find(x=>x.id===id):null;
+  selStatus=s?s.status:'Working';
+  document.getElementById('modalBox').classList.remove('modal-box-lg');
+  document.getElementById('modalTitle').textContent=s?'Edit Staff':'Add New Staff';
+  document.getElementById('modalBody').innerHTML=`
+    <div class="form-grid">
+      <div class="form-row form-full"><label>Full Name *</label>
+        <input id="fName" value="${s?s.name:''}" placeholder="Enter staff name..."></div>
+      <div class="form-row"><label>Gender *</label>
+        <select id="fSexVal">
+          <option ${(!s||s.sex==='Male')?'selected':''}>Male</option>
+          <option ${s&&s.sex==='Female'?'selected':''}>Female</option>
+        </select></div>
+      <div class="form-row"><label>Role *</label>
+        <input id="fDeptVal" value="${s?s.dept:''}" list="deptList" placeholder="Role...">
+        <datalist id="deptList">${[...new Set(staff.map(x=>x.dept).filter(Boolean))].sort().map(d=>`<option value="${d}">`).join('')}</datalist></div>
+      <div class="form-row"><label>Start Date <span class="opt-tag">(optional)</span></label>
+        <input type="date" id="fJoin" value="${s?s.joinDate:''}"></div>
+      <div class="form-row"><label>Resignation Date <span class="opt-tag">(optional)</span></label>
+        <input type="date" id="fLeave" value="${s?s.leaveDate:''}"></div>
+      <div class="form-row form-full"><label>Status *</label>
+        <div class="status-picker">
+          <div class="status-opt ${selStatus==='Working'?'sel-active':''}" onclick="pickStatus('Working')">🟢<br>Working</div>
+          <div class="status-opt ${selStatus==='Resigned'?'sel-resigned':''}" onclick="pickStatus('Resigned')">🟡<br>Resigned</div>
+          <div class="status-opt ${selStatus==='Terminated'?'sel-terminated':''}" onclick="pickStatus('Terminated')">🔴<br>Terminated</div>
+        </div></div>
+      <div class="form-row form-full"><label>Note <span class="opt-tag">(optional)</span></label>
+        <textarea id="fNote" placeholder="...">${s?s.note:''}</textarea></div>
+    </div>`;
+  document.getElementById('modalFoot').innerHTML=`
+    <button class="btn btn-white" onclick="closeModal()">បោះបង់</button>
+    <button class="btn btn-blue" onclick="saveStaff()">💾 រក្សាទុក</button>`;
+  document.getElementById('modal').style.display='flex';
+}
+
+function pickStatus(v){
+  selStatus=v;
+  document.querySelectorAll('.status-opt').forEach(el=>{
+    el.className='status-opt';
+    if(el.textContent.includes('Working')&&v==='Working') el.classList.add('sel-active');
+    if(el.textContent.includes('Resigned')&&v==='Resigned') el.classList.add('sel-resigned');
+    if(el.textContent.includes('Terminated')&&v==='Terminated') el.classList.add('sel-terminated');
+  });
+}
+
+function saveStaff(){
+  const name=document.getElementById('fName').value.trim();
+  const sex=document.getElementById('fSexVal').value;
+  const dept=document.getElementById('fDeptVal').value.trim();
+  const join=document.getElementById('fJoin').value;
+  const leave=document.getElementById('fLeave').value;
+  const note=document.getElementById('fNote').value.trim();
+  if(!name||!dept){showToast('សូមបំពេញ ឈ្មោះ និង Role!','err');return;}
+  const data={name,sex,dept,joinDate:join,leaveDate:leave,status:selStatus,note};
+  let action,subject;
+  if(editId){
+    const idx=staff.findIndex(x=>x.id===editId);
+    staff[idx]={...staff[idx],...data}; action='EDIT'; subject=staff[idx];
+    showToast('រក្សាទុករួចរាល់ ✓','ok');
+  } else {
+    const ns={id:nextId++,...data}; staff.push(ns); action='ADD'; subject=ns;
+    showToast('បន្ថែមបុគ្គលិករួចរាល់ ✓','ok');
+  }
+  closeModal(); refreshDepts(); renderStats(); applyFilter();
+  sendAutoAlert(action,subject);
+}
+
+function deleteStaff(id){
+  const s=staff.find(x=>x.id===id);
+  if(!confirm(`លុប "${s.name}" មែនទេ?`)) return;
+  const copy={...s};
+  staff=staff.filter(x=>x.id!==id);
+  showToast(`លុប ${copy.name} រួចរាល់`,'warn');
+  refreshDepts(); renderStats(); applyFilter();
+  sendAutoAlert('DELETE',copy);
+}
+
+function closeModal(){
+  document.getElementById('modal').style.display='none';
+  document.getElementById('modalBox').classList.remove('modal-box-lg');
+  editId=null; attSid=null;
+}
+
+/* ════════════════════════════════
+   TELEGRAM CONFIG MODAL
+════════════════════════════════ */
+function openTgModal(){
+  document.getElementById('modalBox').classList.remove('modal-box-lg');
+  document.getElementById('modalTitle').textContent='✈ ការកំណត់ Telegram';
+  document.getElementById('modalBody').innerHTML=`
+    <div style="background:#eff6ff;border-radius:8px;padding:12px;margin-bottom:16px;font-size:12px;color:#1e40af;line-height:1.8">
+      Token និង Group ID បានដាក់ស្រេចហើយ ✓
+    </div>
+    <div class="form-row"><label>Bot Token</label><input id="tgTok" value="${tgCfg.token}"></div>
+    <div class="form-row"><label>Group Chat ID</label><input id="tgChat" value="${tgCfg.chatId}"></div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <label style="font-size:13px;font-weight:500;flex:1">បើក Auto-notification</label>
+      <input type="checkbox" id="tgEn" ${tgCfg.enabled?'checked':''} style="width:18px;height:18px;cursor:pointer">
+    </div>`;
+  document.getElementById('modalFoot').innerHTML=`
+    <button class="btn btn-white" onclick="closeModal()">បោះបង់</button>
+    <button class="btn" style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d" onclick="testTg()">🧪 សាកល្បង</button>
+    <button class="btn btn-blue" onclick="saveTg()">💾 រក្សាទុក</button>`;
+  document.getElementById('modal').style.display='flex';
+}
+function saveTg(){
+  const tok=document.getElementById('tgTok').value.trim();
+  const chat=document.getElementById('tgChat').value.trim();
+  const en=document.getElementById('tgEn').checked;
+  if(!tok||!chat){showToast('សូមបំពេញ Token និង Chat ID!','err');return;}
+  tgCfg={token:tok,chatId:chat,enabled:en};
+  updateTgBar(); closeModal(); showToast('រក្សាទុករួចរាល់ ✓','ok');
+}
+async function testTg(){
+  const tok=document.getElementById('tgTok').value.trim();
+  const chat=document.getElementById('tgChat').value.trim();
+  if(!tok||!chat){showToast('សូមបំពេញ Token និង Chat ID!','err');return;}
+  showToast('កំពុងផ្ញើ Image សាកល្បង...','info');
+  const old={...tgCfg}; tgCfg={token:tok,chatId:chat,enabled:true};
+  const ok=await doSendImage(buildImage(null,null)); tgCfg=old;
+  if(ok) showToast('ផ្ញើ Image ជោគជ័យ ✓','ok');
+}
+function updateTgBar(){
+  document.getElementById('tgDot').className='tg-dot'+(tgCfg.enabled?'':' off');
+  document.getElementById('tgBarSub').textContent=tgCfg.enabled
+    ?'Auto-notification បើក — ផ្ញើ Image ទៅ Telegram Group'
+    :'Auto-notification បិទ';
+  document.getElementById('tgToggleBtn').textContent=tgCfg.enabled?'បិទ':'បើក';
+}
+function toggleTg(){
+  tgCfg.enabled=!tgCfg.enabled; updateTgBar();
+  showToast(tgCfg.enabled?'Notification បើករួចរាល់':'Notification បិទរួចរាល់','info');
+}
+
+/* ════════════════════════════════
+   IMAGE BUILDER
+════════════════════════════════ */
+function buildImage(action,hs){
+  const DPR=2,W=940,PAD=22,RH=30,HH=36,SH=32;
+  const navy='#0f2744',blue='#1a56db',blueLt='#e8f0fe',green='#0d7a4a',greenLt='#e6f7f0',
+        amber='#b45309',amberLt='#fef3c7',red='#b91c1c',redLt='#fee2e2',
+        pink='#9d174d',pinkLt='#fce7f3',gray='#6b7280',border='#dde1e8',
+        white='#ffffff',textC='#111827',stripe='#f9fafb';
+  const total=staff.length,male=staff.filter(s=>s.sex==='Male').length,
+        fem=staff.filter(s=>s.sex==='Female').length,
+        act=staff.filter(s=>s.status==='Working').length,
+        res=staff.filter(s=>s.status==='Resigned').length,
+        ter=staff.filter(s=>s.status==='Terminated').length;
+  const dm={};
+  staff.forEach(s=>{
+    const k=s.dept||'N/A';
+    if(!dm[k]) dm[k]={t:0,m:0,f:0,a:0,r:0,d:0};
+    dm[k].t++; s.sex==='Male'?dm[k].m++:dm[k].f++;
+    if(s.status==='Working')dm[k].a++; else if(s.status==='Resigned')dm[k].r++; else dm[k].d++;
+  });
+  const depts=Object.entries(dm).sort((a,b)=>b[1].t-a[1].t);
+  const TITLE_H=62,STAT_H=92,DEPT_H=SH+HH+depts.length*RH+RH+6,
+        STAFF_H=SH+HH+Math.max(staff.length,1)*RH+6,
+        ALERT_H=hs?52:0,FOOT_H=28;
+  const H=PAD+TITLE_H+14+STAT_H+14+DEPT_H+14+STAFF_H+(ALERT_H?14+ALERT_H:0)+14+FOOT_H+PAD;
+  const cv=document.getElementById('cv');
+  cv.width=W*DPR; cv.height=H*DPR;
+  const ctx=cv.getContext('2d');
+  ctx.scale(DPR,DPR);
+  ctx.fillStyle=white; ctx.fillRect(0,0,W,H);
+  let y=PAD;
+  const F=(sz,b=false)=>`${b?'bold ':''}${sz}px 'Noto Sans Khmer',Arial,sans-serif`;
+  const fill=(x,yy,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,yy,w,h);};
+  const hline=(yy,c=border,lw=.5)=>{ctx.strokeStyle=c;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(PAD,yy);ctx.lineTo(W-PAD,yy);ctx.stroke();};
+  const vline=(x,yy,h,c=border)=>{ctx.strokeStyle=c;ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(x,yy);ctx.lineTo(x,yy+h);ctx.stroke();};
+  const txt=(str,x,yy,sz,color,align='left',b=false,mW=0)=>{
+    ctx.font=F(sz,b);ctx.fillStyle=color;ctx.textAlign=align;
+    mW?ctx.fillText(str,x,yy,mW):ctx.fillText(str,x,yy);
+  };
+  const rrect=(x,yy,w,h,r,c)=>{
+    ctx.fillStyle=c;ctx.beginPath();
+    ctx.moveTo(x+r,yy);ctx.lineTo(x+w-r,yy);ctx.quadraticCurveTo(x+w,yy,x+w,yy+r);
+    ctx.lineTo(x+w,yy+h-r);ctx.quadraticCurveTo(x+w,yy+h,x+w-r,yy+h);
+    ctx.lineTo(x+r,yy+h);ctx.quadraticCurveTo(x,yy+h,x,yy+h-r);
+    ctx.lineTo(x,yy+r);ctx.quadraticCurveTo(x,yy,x+r,yy);ctx.closePath();ctx.fill();
+  };
+  const badge=(label,cx,cy,bg,fg)=>{
+    ctx.font=F(10.5);const tw=ctx.measureText(label).width;
+    rrect(cx-tw/2-7,cy-13,tw+14,17,8,bg);txt(label,cx,cy,10.5,fg,'center');
+  };
+  /* title */
+  fill(PAD,y,W-PAD*2,TITLE_H,navy);
+  txt('Staff Management Report',PAD+16,y+22,14,white,'left',true);
+  txt('Staff Management System',PAD+16,y+42,11,'#90a4c8');
+  txt('🕐 '+new Date().toLocaleString(),W-PAD-8,y+24,11,'#90a4c8','right');
+  txt('Total: '+total+' staff',W-PAD-8,y+42,11,'#7ec8e3','right');
+  y+=TITLE_H+14;
+  /* stat cards */
+  const cards=[
+    {l:'Total',v:total,pv:'',bg:navy,fg:white,vfg:'#7ec8e3'},
+    {l:'Male',v:male,pv:pct(male,total)+'%',bg:blueLt,fg:blue,vfg:blue},
+    {l:'Female',v:fem,pv:pct(fem,total)+'%',bg:pinkLt,fg:pink,vfg:pink},
+    {l:'Working',v:act,pv:pct(act,total)+'%',bg:greenLt,fg:green,vfg:green},
+    {l:'Resigned',v:res,pv:pct(res,total)+'%',bg:amberLt,fg:amber,vfg:amber},
+    {l:'Terminated',v:ter,pv:pct(ter,total)+'%',bg:redLt,fg:red,vfg:red},
+  ];
+  const CW=(W-PAD*2-10*5)/6;
+  cards.forEach((c,i)=>{
+    const cx=PAD+i*(CW+10);
+    rrect(cx,y,CW,STAT_H-4,8,c.bg);
+    if(c.bg!==navy){ctx.strokeStyle=c.fg+'44';ctx.lineWidth=.5;ctx.strokeRect(cx,y,CW,STAT_H-4);}
+    txt(c.l,cx+8,y+18,10.5,c.fg,'left',false,CW-10);
+    txt(String(c.v),cx+CW/2,y+56,22,c.vfg,'center',true);
+    if(c.pv) txt(c.pv,cx+CW/2,y+74,10,c.fg,'center');
+  });
+  y+=STAT_H+14;
+  /* dept table */
+  fill(PAD,y,W-PAD*2,SH,'#1e3a5f');
+  txt('Role Statistics',PAD+12,y+SH/2+5,12,white,'left',true);
+  y+=SH;
+  const DC=[{l:'Role',w:185,a:'left'},{l:'Total',w:65,a:'center'},{l:'Male',w:75,a:'center'},{l:'Female',w:75,a:'center'},{l:'Working',w:95,a:'center'},{l:'Resigned',w:90,a:'center'},{l:'Terminated',w:90,a:'center'}];
+  const DTW=DC.reduce((s,c)=>s+c.w,0);
+  const DX=PAD+(W-PAD*2-DTW)/2;
+  let cx=DX;
+  DC.forEach(c=>{fill(cx,y,c.w,HH,blue);txt(c.l,cx+(c.a==='center'?c.w/2:10),y+HH/2+5,11,white,c.a,true,c.w-8);vline(cx,y,HH,'#2563eb88');cx+=c.w;});
+  hline(y,blue);hline(y+HH,blue);y+=HH;
+  depts.forEach(([dept,d],idx)=>{
+    const bg=idx%2===0?white:stripe; cx=DX;
+    fill(DX,y,DTW,RH,bg);
+    [dept,d.t,d.m,d.f,d.a,d.r,d.d].forEach((v,i)=>{
+      txt(String(v),cx+(DC[i].a==='center'?DC[i].w/2:10),y+RH/2+5,12,i===0?textC:gray,DC[i].a,i===0,DC[i].w-8);
+      vline(cx,y,RH); cx+=DC[i].w;
+    });
+    hline(y+RH); y+=RH;
+  });
+  fill(DX,y,DTW,RH,'#dbeafe'); cx=DX;
+  ['Total',total,male,fem,act,res,ter].forEach((v,i)=>{
+    txt(String(v),cx+(DC[i].a==='center'?DC[i].w/2:10),y+RH/2+5,12,navy,DC[i].a,true,DC[i].w-8);
+    vline(cx,y,RH,navy+'55'); cx+=DC[i].w;
+  });
+  hline(y,navy+'44');hline(y+RH,navy+'44');
+  ctx.strokeStyle=navy+'33';ctx.lineWidth=1;ctx.strokeRect(DX,y-depts.length*RH-HH,DTW,depts.length*RH+HH+RH);
+  y+=RH+14;
+  /* staff list */
+  fill(PAD,y,W-PAD*2,SH,'#1e3a5f');
+  txt('All Staff List ('+staff.length+')',PAD+12,y+SH/2+5,12,white,'left',true);
+  y+=SH;
+  const SC=[{l:'#',w:36,a:'center'},{l:'Name',w:190,a:'left'},{l:'Sex',w:72,a:'center'},{l:'Role',w:150,a:'left'},{l:'Start Date',w:105,a:'center'},{l:'Status',w:130,a:'center'},{l:'Resign Date',w:105,a:'center'}];
+  const STW=SC.reduce((s,c)=>s+c.w,0);
+  const SX=PAD+(W-PAD*2-STW)/2;
+  cx=SX;
+  SC.forEach(c=>{fill(cx,y,c.w,HH,blue);txt(c.l,cx+(c.a==='center'?c.w/2:8),y+HH/2+5,11,white,c.a,true,c.w-6);vline(cx,y,HH,'#2563eb88');cx+=c.w;});
+  hline(y,blue);hline(y+HH,blue);y+=HH;
+  staff.forEach((s2,idx)=>{
+    const isHL=hs&&s2.id===hs.id;
+    const bg=isHL?'#fefce8':idx%2===0?white:stripe;
+    const stBg=s2.status==='Working'?greenLt:s2.status==='Resigned'?amberLt:redLt;
+    const stFg=s2.status==='Working'?green:s2.status==='Resigned'?amber:red;
+    const sxBg=s2.sex==='Male'?blueLt:pinkLt;
+    const sxFg=s2.sex==='Male'?blue:pink;
+    cx=SX; fill(SX,y,STW,RH,bg);
+    SC.forEach((c,i)=>{
+      const midX=cx+c.w/2,midY=y+RH/2+5;
+      if(i===2) badge(s2.sex,midX,midY,sxBg,sxFg);
+      else if(i===5) badge(s2.status,midX,midY,stBg,stFg);
+      else{
+        const vals=[String(idx+1),s2.name,'',s2.dept||'—',s2.joinDate||'—','',s2.leaveDate||'—'];
+        txt(vals[i],c.a==='center'?midX:cx+8,midY,12,i===1?textC:gray,c.a,i===1,c.w-8);
+      }
+      vline(cx,y,RH); cx+=c.w;
+    });
+    hline(y+RH); y+=RH;
+  });
+  if(hs&&action){
+    y+=14;
+    const aBg=action==='ADD'?greenLt:action==='EDIT'?amberLt:redLt;
+    const aFg=action==='ADD'?green:action==='EDIT'?amber:red;
+    const aLbl=action==='ADD'?'Added: ':action==='EDIT'?'Edited: ':'Deleted: ';
+    rrect(PAD,y,W-PAD*2,52,8,aBg);
+    ctx.strokeStyle=aFg+'55';ctx.lineWidth=.5;ctx.strokeRect(PAD,y,W-PAD*2,52);
+    txt(aLbl+hs.name,PAD+14,y+17,12,aFg,'left',true);
+    txt((hs.dept||'')+(hs.joinDate?' | Start: '+hs.joinDate:'')+(hs.leaveDate?' | End: '+hs.leaveDate:'')+' | '+hs.status,PAD+14,y+35,11,aFg);
+    y+=52;
+  }
+  y+=14; hline(y,'#f0f2f5');
+  txt('Staff Management System',PAD,y+18,10,gray);
+  txt('Generated: '+new Date().toLocaleString(),W-PAD,y+18,10,gray,'right');
+  return cv.toDataURL('image/png');
+}
+
+async function doSendImage(dataUrl){
+  if(!tgCfg.token||!tgCfg.chatId) return false;
+  try{
+    const blob=await(await fetch(dataUrl)).blob();
+    const fd=new FormData();
+    fd.append('chat_id',tgCfg.chatId);
+    fd.append('photo',blob,'report.png');
+    fd.append('caption','📊 Staff Management Report\n🕐 '+new Date().toLocaleString());
+    fd.append('parse_mode','HTML');
+    const r=await fetch(`https://api.telegram.org/bot${tgCfg.token}/sendPhoto`,{method:'POST',body:fd});
+    const d=await r.json();
+    if(!d.ok){showToast('Telegram: '+d.description,'err');return false;}
+    return true;
+  }catch(e){showToast('Error: '+e.message,'err');return false;}
+}
+async function sendAutoAlert(action,s){
+  if(!tgCfg.enabled||!tgCfg.token||!tgCfg.chatId) return;
+  showToast('កំពុងផ្ញើ Telegram...','info');
+  const ok=await doSendImage(buildImage(action,s));
+  if(ok) showToast('Telegram ✓','ok');
+}
+async function sendReport(){
+  if(!tgCfg.token||!tgCfg.chatId){showToast('សូមកំណត់ Telegram!','err');return;}
+  showToast('កំពុងបង្កើត Image...','info');
+  const ok=await doSendImage(buildImage(null,null));
+  if(ok) showToast('ផ្ញើរបាយការណ៍ជោគជ័យ ✓','ok');
+}
+
+function exportCSV(){
+  const h=['#','Name','Sex','Role','Start Date','Status','Resignation Date','Notes'];
+  const rows=staff.map((s,i)=>[i+1,s.name,s.sex,s.dept||'',s.joinDate||'',s.status,s.leaveDate||'',s.note||'']);
+  const csv=[h,...rows].map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));
+  a.download='staff.csv'; a.click();
+  showToast('Export CSV ✓','ok');
+}
+
+/* INIT */
+updateTgBar(); renderStats(); refreshDepts(); applyFilter();
+</script>
+</body>
+</html>
